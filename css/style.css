@@ -1217,68 +1217,95 @@ footer {
 
 /* 4. Team Section */
 .team-section {
-  padding: 80px 0;
-  background: #fff;
+  padding: clamp(48px, 7vw, 80px) 0;
+  background: #f5f8f6;
   text-align: center;
 }
 
-.section-title {
-  margin-bottom: 50px;
+.team-section .section-title {
+  margin-bottom: clamp(28px, 5vw, 48px);
 }
 
-.section-title h2 {
-  font-size: 2.5rem;
+.team-section .section-title h2 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
   color: var(--green);
 }
 
 .team-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 30px;
+  width: min(100%, 960px);
+  margin: 0 auto;
 }
 
 .team-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: stretch;
   background: #fff;
-  border-radius: 10px;
+  border: 1px solid rgba(23, 86, 64, 0.12);
+  border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-  transition: 0.3s;
-}
-
-.team-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 16px 40px rgba(16, 60, 45, 0.12);
 }
 
 .team-img {
-  height: 350px;
   width: 100%;
-  background: #fff;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--light);
 }
 
 .team-img img {
-  width: 80%;
+  display: block;
+  width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top;
+  object-position: center;
 }
 
 .team-info {
-  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(28px, 5vw, 64px);
   background: #fff;
-  border-top: 4px solid var(--orange);
+  border-left: 4px solid var(--orange);
+  text-align: left;
 }
 
 .team-info h3 {
-  font-size: 1.2rem;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.2;
   color: var(--green);
-  margin-bottom: 5px;
+  margin-bottom: 16px;
 }
 
 .team-info span {
-  color: var(--text);
-  font-size: 0.9rem;
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(245, 138, 53, 0.12);
+  color: var(--dark-green);
+  font-size: 0.95rem;
   font-weight: bold;
+}
+
+@media (max-width: 700px) {
+  .team-card {
+    grid-template-columns: 1fr;
+  }
+
+  .team-img {
+    aspect-ratio: 4 / 5;
+  }
+
+  .team-info {
+    padding: 28px 24px 32px;
+    border-left: 0;
+    border-top: 4px solid var(--orange);
+    text-align: center;
+    align-items: center;
+  }
 }
 
 /* Responsive Adjustments for About Page */
